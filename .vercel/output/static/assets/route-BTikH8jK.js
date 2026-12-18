@@ -1,0 +1,1 @@
+import{g as e,m as t}from"./index-wa-S0RUe.js";var n=e(),r=()=>(0,n.jsx)(t,{});export{r as component};

@@ -1,0 +1,1 @@
+import{g as e}from"./index-wa-S0RUe.js";var t=e(),n=()=>(0,t.jsx)(`main`,{className:`mx-auto max-w-6xl px-5 py-20`,children:(0,t.jsx)(`h1`,{className:`text-3xl font-semibold`,children:`این اطلس را نداریم.`})});export{n as notFoundComponent};

@@ -1,0 +1,1 @@
+import{g as e,h as t}from"./index-wa-S0RUe.js";var n=e(),r=()=>(0,n.jsxs)(`main`,{className:`mx-auto max-w-6xl px-5 py-20`,children:[(0,n.jsx)(`h1`,{className:`text-3xl font-semibold`,children:`این کار را نداریم.`}),(0,n.jsx)(t,{to:`/work`,className:`mt-6 inline-flex min-h-11 items-center text-sm`,children:`بازگشت به کارها`})]});export{r as notFoundComponent};

@@ -1,0 +1,38 @@
+{
+  "url": "http://127.0.0.1:8081/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "استودیو حرکت",
+      "hasCanvas": false,
+      "bodyTextLen": 2157,
+      "bodyTextHash": "be0437c7163845587fbb5c1d0d3cf08110b501bbee00acf008ac449e4a2f8dc2",
+      "bodyTextPrefix": "حرکت harcat کار ویدیو گرافیک هوش مصنوعی درباره تماس استودیو حرکت",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "استودیو حرکت",
+      "hasCanvas": false,
+      "bodyTextLen": 2117,
+      "bodyTextHash": "08b1c42db79a9aec7348fffede0c2ce2c8a10d77e567dc5d5870c4e84659a6dc",
+      "bodyTextPrefix": "حرکت harcat استودیو حرکت کار را کوتاه و درست حرکت می‌دهیم. ویدیو",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-built.json",
+  "divergesFromBaseline": false,
+  "baselineReasons": []
+}
