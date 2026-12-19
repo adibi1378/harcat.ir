@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { ChevronLeft } from "lucide-react";
 import { faNum, type Project } from "@/lib/content";
 
 export function ProjectList({ items }: { items: Project[] }) {
@@ -13,18 +14,29 @@ export function ProjectList({ items }: { items: Project[] }) {
           <Link
             to="/work/$slug"
             params={{ slug: project.slug }}
-            className="grid min-h-16 grid-cols-[2.5rem_1fr] items-baseline gap-x-4 py-5 sm:grid-cols-[2.5rem_1fr_auto] sm:items-center"
+            className="group grid grid-cols-[4.5rem_1fr_auto] items-center gap-4 py-4 sm:grid-cols-[2.5rem_5.5rem_1fr_auto]"
           >
-            <span className="text-sm text-muted tabular-nums">{faNum(String(index + 1).padStart(2, "0"))}</span>
+            <span className="hidden text-sm text-muted tabular-nums sm:block">
+              {faNum(String(index + 1).padStart(2, "0"))}
+            </span>
+            <img
+              src={project.image}
+              alt={project.alt}
+              loading="lazy"
+              className="h-20 w-18 rounded-xl border border-line object-cover sm:h-20 sm:w-22"
+            />
             <span className="min-w-0">
-              <span className="block font-medium">{project.title}</span>
-              <span className="mt-1 block text-sm text-muted">{project.summary}</span>
+              <span className="block font-medium transition-colors group-hover:text-accent">
+                {project.title}
+              </span>
+              <span className="mt-1 block text-sm text-muted">
+                {project.kindLabel}
+                <span className="px-2 text-line">/</span>
+                {project.year}
+              </span>
+              <span className="mt-1 hidden text-sm text-muted sm:block">{project.summary}</span>
             </span>
-            <span className="col-start-2 mt-2 text-sm text-muted sm:col-start-auto sm:mt-0 sm:text-end">
-              {project.kindLabel}
-              <span className="px-2 text-line">/</span>
-              {project.year}
-            </span>
+            <ChevronLeft className="size-5 text-muted" aria-hidden="true" />
           </Link>
         </li>
       ))}

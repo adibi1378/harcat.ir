@@ -3,13 +3,16 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+
 permissions:
   contents: read
   pages: write
   id-token: write
+
 concurrency:
   group: github-pages
   cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -22,81 +25,6 @@ jobs:
       - uses: actions/configure-pages@v5
         id: pages
       - run: npm ci
-      - name: Prepare static site files
-        run: |
-          mkdir -p pages
-          cat > pages/index.html <<'EOF'
-          <!doctype html>
-          <html lang="fa" dir="rtl" class="antialiased">
-          <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="theme-color" content="#f4f2ee" /><title>استودیو حرکت</title></head>
-          <body><div id="root"></div><script type="module" src="/entry.tsx"></script></body>
-          </html>
-          EOF
-          cat > pages/entry.tsx <<'EOF'
-          import { createRoot } from "react-dom/client";
-          import { createRouter, RouterProvider } from "@tanstack/react-router";
-          import { routeTree } from "../src/routeTree.gen";
-          import "./styles.css";
-          const basepath = import.meta.env.BASE_URL.replace(/\/$/, "") || "/";
-          const router = createRouter({ routeTree, basepath });
-          const element = document.getElementById("root");
-          if (!element) throw new Error("Missing root element");
-          createRoot(element).render(<RouterProvider router={router} />);
-          EOF
-          cat > pages/root.tsx <<'EOF'
-          import { createRootRoute, Outlet } from "@tanstack/react-router";
-          import { Shell } from "@/components/site/shell";
-          export const Route = createRootRoute({
-            component: () => <Shell><Outlet /></Shell>,
-            notFoundComponent: () => <main className="mx-auto max-w-6xl px-5 py-20"><h1>این صفحه پیدا نشد.</h1></main>,
-          });
-          EOF
-          cat > pages/styles.css <<'EOF'
-          @import "../src/styles.css";
-          @source "../src";
-          EOF
-          cat > vite.pages.config.mjs <<'EOF'
-          import { defineConfig } from "vite";
-          import react from "@vitejs/plugin-react";
-          import tailwindcss from "@tailwindcss/vite";
-          import { readFileSync } from "node:fs";
-          import { fileURLToPath } from "node:url";
-          import { resolve } from "node:path";
-          const project = fileURLToPath(new URL(".", import.meta.url));
-          const base = process.env.PAGES_BASE || "/harcat.ir/";
-          export default defineConfig({
-            root: resolve(project, "pages"), publicDir: resolve(project, "public"), base,
-            resolve: { alias: { "@": resolve(project, "src") } },
-            plugins: [{
-              name: "pages-public-root", enforce: "pre",
-              load(id) {
-                if (id.replaceAll("\\", "/").endsWith("/src/routes/__root.tsx")) return readFileSync(resolve(project, "pages/root.tsx"), "utf8");
-              },
-              transform(code, id) {
-                if (!id.replaceAll("\\", "/").includes("/src/") || !/\.[jt]sx?$/.test(id)) return;
-                const prefix = base.replace(/\/$/, "");
-                if (!prefix) return;
-                const updated = code.replace(/(["'])(\/(?:cats|images|media|videos)\/[^"'\n]+)\1/g, (_, quote, path) => quote + prefix + path + quote);
-                return updated === code ? undefined : { code: updated, map: null };
-              },
-            }, react(), tailwindcss()],
-            build: { outDir: resolve(project, "dist-pages"), emptyOutDir: true },
-          });
-          EOF
-          cat > scripts/pages-fallback.mjs <<'EOF'
-          import { copyFile, mkdir, readFile } from "node:fs/promises";
-          import { resolve } from "node:path";
-          const output = resolve("dist-pages");
-          const content = await readFile("src/lib/content.ts", "utf8");
-          const slugs = [...content.matchAll(/slug:\s*"([a-z0-9-]+)"/g)].map((match) => match[1]);
-          const routes = new Set(["about", "ai", "contact", "graphics", "video", "work", ...slugs.map((slug) => "work/" + slug), ...["shahnameh", "quran", "yazd"].map((slug) => "atlas/" + slug)]);
-          for (const route of routes) {
-            const directory = resolve(output, route);
-            await mkdir(directory, { recursive: true });
-            await copyFile(resolve(output, "index.html"), resolve(directory, "index.html"));
-          }
-          await copyFile(resolve(output, "index.html"), resolve(output, "404.html"));
-          EOF
       - name: Build static site
         env:
           PAGES_BASE: ${{ steps.pages.outputs.base_path }}/

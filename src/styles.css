@@ -87,6 +87,9 @@
   --color-line: #e3dfd8;
   --color-accent: #9a4e32;
   --color-on-accent: #fbfaf7;
+  --color-media: #fffaf2;
+  --color-media-shade: #17110c;
+  --color-cream: #f6efe4;
   --font-sans: "Abar", system-ui, sans-serif;
 }
 

@@ -13,10 +13,10 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AiRouteImport } from './routes/ai'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as GamesRouteImport } from './routes/games'
 import { Route as GraphicsRouteImport } from './routes/graphics'
 import { Route as VideoRouteImport } from './routes/video'
 import { Route as WorkRouteRouteImport } from './routes/work/route'
-import { Route as AtlasSlugRouteImport } from './routes/atlas/$slug'
 import { Route as WorkIndexRouteImport } from './routes/work/index'
 import { Route as WorkSlugRouteImport } from './routes/work/$slug'
 
@@ -40,6 +40,11 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GamesRoute = GamesRouteImport.update({
+  id: '/games',
+  path: '/games',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GraphicsRoute = GraphicsRouteImport.update({
   id: '/graphics',
   path: '/graphics',
@@ -53,11 +58,6 @@ const VideoRoute = VideoRouteImport.update({
 const WorkRouteRoute = WorkRouteRouteImport.update({
   id: '/work',
   path: '/work',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AtlasSlugRoute = AtlasSlugRouteImport.update({
-  id: '/atlas/$slug',
-  path: '/atlas/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WorkIndexRoute = WorkIndexRouteImport.update({
@@ -77,9 +77,9 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/ai': typeof AiRoute
   '/contact': typeof ContactRoute
+  '/games': typeof GamesRoute
   '/graphics': typeof GraphicsRoute
   '/video': typeof VideoRoute
-  '/atlas/$slug': typeof AtlasSlugRoute
   '/work/$slug': typeof WorkSlugRoute
   '/work/': typeof WorkIndexRoute
 }
@@ -88,9 +88,9 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/ai': typeof AiRoute
   '/contact': typeof ContactRoute
+  '/games': typeof GamesRoute
   '/graphics': typeof GraphicsRoute
   '/video': typeof VideoRoute
-  '/atlas/$slug': typeof AtlasSlugRoute
   '/work/$slug': typeof WorkSlugRoute
   '/work': typeof WorkIndexRoute
 }
@@ -101,9 +101,9 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/ai': typeof AiRoute
   '/contact': typeof ContactRoute
+  '/games': typeof GamesRoute
   '/graphics': typeof GraphicsRoute
   '/video': typeof VideoRoute
-  '/atlas/$slug': typeof AtlasSlugRoute
   '/work/$slug': typeof WorkSlugRoute
   '/work/': typeof WorkIndexRoute
 }
@@ -115,9 +115,9 @@ export interface FileRouteTypes {
     | '/about'
     | '/ai'
     | '/contact'
+    | '/games'
     | '/graphics'
     | '/video'
-    | '/atlas/$slug'
     | '/work/$slug'
     | '/work/'
   fileRoutesByTo: FileRoutesByTo
@@ -126,9 +126,9 @@ export interface FileRouteTypes {
     | '/about'
     | '/ai'
     | '/contact'
+    | '/games'
     | '/graphics'
     | '/video'
-    | '/atlas/$slug'
     | '/work/$slug'
     | '/work'
   id:
@@ -138,9 +138,9 @@ export interface FileRouteTypes {
     | '/about'
     | '/ai'
     | '/contact'
+    | '/games'
     | '/graphics'
     | '/video'
-    | '/atlas/$slug'
     | '/work/$slug'
     | '/work/'
   fileRoutesById: FileRoutesById
@@ -151,9 +151,9 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AiRoute: typeof AiRoute
   ContactRoute: typeof ContactRoute
+  GamesRoute: typeof GamesRoute
   GraphicsRoute: typeof GraphicsRoute
   VideoRoute: typeof VideoRoute
-  AtlasSlugRoute: typeof AtlasSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -186,6 +186,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/games': {
+      id: '/games'
+      path: '/games'
+      fullPath: '/games'
+      preLoaderRoute: typeof GamesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/graphics': {
       id: '/graphics'
       path: '/graphics'
@@ -205,13 +212,6 @@ declare module '@tanstack/react-router' {
       path: '/work'
       fullPath: '/work'
       preLoaderRoute: typeof WorkRouteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/atlas/$slug': {
-      id: '/atlas/$slug'
-      path: '/atlas/$slug'
-      fullPath: '/atlas/$slug'
-      preLoaderRoute: typeof AtlasSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/work/': {
@@ -251,9 +251,9 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AiRoute: AiRoute,
   ContactRoute: ContactRoute,
+  GamesRoute: GamesRoute,
   GraphicsRoute: GraphicsRoute,
   VideoRoute: VideoRoute,
-  AtlasSlugRoute: AtlasSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

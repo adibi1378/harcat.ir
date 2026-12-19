@@ -1,130 +1,167 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { ExternalLink, Instagram, MessageCircle, Phone, Play } from "lucide-react";
+import { useState } from "react";
+import { profile } from "@/lib/portfolio";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({ meta: [{ title: "تماس — استودیو حرکت" }] }),
   component: ContactPage,
 });
 
-type Brief = {
-  name: string;
-  org: string;
-  line: string;
-  message: string;
-};
-
-const empty: Brief = { name: "", org: "", line: "ویدیو", message: "" };
-const storageKey = "harcat-brief";
-
 function ContactPage() {
-  const [brief, setBrief] = useState<Brief>(empty);
-  const [sent, setSent] = useState(false);
+  const [name, setName] = useState("");
+  const [type, setType] = useState("پروژه جدید");
+  const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
-  useEffect(() => {
-    const raw = localStorage.getItem(storageKey);
-    if (!raw) return;
-    try {
-      const data: unknown = JSON.parse(raw);
-      if (!data || typeof data !== "object") return;
-      const record = data as Partial<Brief>;
-      setBrief({
-        name: typeof record.name === "string" ? record.name : "",
-        org: typeof record.org === "string" ? record.org : "",
-        line: typeof record.line === "string" ? record.line : "ویدیو",
-        message: typeof record.message === "string" ? record.message : "",
-      });
-    } catch {
-      /* فرم خالی می‌ماند */
+  function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (name.trim().length < 2 || message.trim().length < 8) {
+      setError("نام و توضیح کوتاه پروژه لازم است تا پیام کامل ساخته شود.");
+      return;
     }
-  }, []);
-
-  function update(partial: Partial<Brief>) {
-    setBrief((prev) => {
-      const next = { ...prev, ...partial };
-      localStorage.setItem(storageKey, JSON.stringify(next));
-      return next;
-    });
-    setSent(false);
+    setError("");
+    const text = [
+      "سلام،",
+      `من ${name.trim()} هستم.`,
+      `نوع همکاری: ${type}`,
+      "",
+      message.trim(),
+    ].join("\n");
+    window.open(`${profile.whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
   }
 
   return (
-    <main className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[0.8fr_1.2fr]">
+    <main className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[0.9fr_1.1fr]">
       <div>
         <p className="text-sm text-muted">تماس</p>
-        <h1 className="mt-3 text-4xl font-semibold md:text-5xl">یک صفحه کافی است.</h1>
+        <h1 className="mt-3 text-4xl font-semibold md:text-5xl">بیایید یک روایت خوب بسازیم.</h1>
         <p className="mt-5 leading-8 text-muted">
-          نام، موضوع، و اینکه کار از کدام رشته است. پیش‌نویس همین‌جا در مرورگر می‌ماند تا اگر تب را ببندید، جمله گم نشود.
+          اگر برای برند، رویداد یا مجموعه‌تان به هویت بصری، تیزر یا محتوای رسانه‌ای نیاز دارید — یا
+          دنبال همکاری بلندمدت هستید — یک پیام کافی است. معمولاً در همان روز پاسخ می‌دهم.
         </p>
-        <p className="mt-6 text-sm leading-7 text-muted">این فرم به صندوقی وصل نیست. رسیدش واقعی است، ارسالِ پشت‌صحنه‌اش نه. برای نسخهٔ بعدی، آدرس را می‌گذارید.</p>
+
+        <ul className="mt-8 space-y-3 text-sm">
+          <li>
+            <a
+              href={profile.phoneHref}
+              className="glass flex min-h-14 items-center gap-3 rounded-2xl px-4"
+            >
+              <Phone className="size-5 text-accent" aria-hidden="true" />
+              <span>
+                <span className="block text-xs text-muted">تماس، تلگرام، ایتا و بله</span>
+                <span className="mt-1 block" dir="ltr">
+                  {profile.phoneDisplay}
+                </span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a
+              href={profile.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="glass flex min-h-14 items-center gap-3 rounded-2xl px-4"
+            >
+              <MessageCircle className="size-5 text-accent" aria-hidden="true" />
+              <span>
+                <span className="block text-xs text-muted">واتساپ</span>
+                <span className="mt-1 block">ارسال پیام سریع</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a
+              href={profile.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="glass flex min-h-14 items-center gap-3 rounded-2xl px-4"
+            >
+              <Instagram className="size-5 text-accent" aria-hidden="true" />
+              <span>
+                <span className="block text-xs text-muted">اینستاگرام</span>
+                <span className="mt-1 block" dir="ltr">
+                  instagram.com/adibi.design
+                </span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a
+              href={profile.aparat}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="glass flex min-h-14 items-center gap-3 rounded-2xl px-4"
+            >
+              <Play className="size-5 text-accent" aria-hidden="true" />
+              <span>
+                <span className="block text-xs text-muted">آپارات</span>
+                <span className="mt-1 block" dir="ltr">
+                  aparat.com/moh_adibi
+                </span>
+              </span>
+            </a>
+          </li>
+        </ul>
       </div>
-      <form
-        className="glass rounded-3xl p-5 md:p-8"
-        onSubmit={(event) => {
-          event.preventDefault();
-          if (brief.name.trim().length < 2 || brief.message.trim().length < 8) {
-            setError("نام و یک توضیح کوتاه لازم است. گربه به‌جای شما نمی‌نویسد.");
-            setSent(false);
-            return;
-          }
-          setError("");
-          setSent(true);
-        }}
-      >
-        <label className="block text-sm">
-          نام
+
+      <form className="glass rounded-3xl p-5 md:p-8" onSubmit={submit}>
+        <h2 className="text-xl font-semibold">پیام سریع برای شروع</h2>
+        <p className="mt-3 text-sm leading-7 text-muted">
+          فرم را پر کنید؛ متن پیام آماده می‌شود و مستقیم در واتساپ باز می‌شود. نیازی به ایمیل یا
+          ثبت‌نام نیست.
+        </p>
+
+        <label className="mt-6 block text-sm">
+          نام شما
           <input
             required
-            value={brief.name}
-            onChange={(event) => update({ name: event.target.value })}
-            className="mt-2 w-full rounded-2xl border border-line bg-bg px-4 py-3 text-base outline-none focus-visible:border-accent"
+            value={name}
+            onChange={(event) => setName(event.target.value)}
+            placeholder="مثلاً سارا محمدی"
             autoComplete="name"
-          />
-        </label>
-        <label className="mt-4 block text-sm">
-          سازمان، اگر هست
-          <input
-            value={brief.org}
-            onChange={(event) => update({ org: event.target.value })}
             className="mt-2 w-full rounded-2xl border border-line bg-bg px-4 py-3 text-base outline-none focus-visible:border-accent"
-            autoComplete="organization"
           />
         </label>
+
         <label className="mt-4 block text-sm">
-          رشته
+          نوع همکاری
           <select
-            value={brief.line}
-            onChange={(event) => update({ line: event.target.value })}
+            value={type}
+            onChange={(event) => setType(event.target.value)}
             className="mt-2 w-full rounded-2xl border border-line bg-bg px-4 py-3 text-base outline-none focus-visible:border-accent"
           >
-            <option>ویدیو</option>
-            <option>گرافیک</option>
-            <option>هوش مصنوعی</option>
-            <option>هنوز نمی‌دانم</option>
+            <option>پروژه جدید</option>
+            <option>استخدام / همکاری بلندمدت</option>
+            <option>مشاوره و طراحی</option>
+            <option>سایر</option>
           </select>
         </label>
+
         <label className="mt-4 block text-sm">
-          کار
+          درباره پروژه بنویسید
           <textarea
             required
-            value={brief.message}
-            onChange={(event) => update({ message: event.target.value })}
+            value={message}
+            onChange={(event) => setMessage(event.target.value)}
             rows={5}
+            placeholder="چه چیزی می‌سازیم؟ مخاطب کیست و چه زمانی نیاز دارید؟"
             className="mt-2 w-full rounded-2xl border border-line bg-bg px-4 py-3 text-base outline-none focus-visible:border-accent"
           />
         </label>
+
         {error ? <p className="mt-4 text-sm text-accent">{error}</p> : null}
-        {sent ? (
-          <p className="mt-4 text-sm leading-7">
-            رسید، {brief.name}. اگر کار واقعی باشد، جواب را یک انسان می‌نویسد. گربه نه. رشته: {brief.line}.
-          </p>
-        ) : null}
+
         <button
           type="submit"
-          className="mt-6 inline-flex min-h-11 items-center rounded-full bg-accent px-5 text-sm text-on-accent"
+          className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-full bg-accent px-5 text-sm text-on-accent"
         >
-          ثبت روی میز
+          ارسال در واتساپ
+          <ExternalLink className="size-4" aria-hidden="true" />
         </button>
+        <p className="mt-4 text-xs leading-6 text-muted">
+          شماره تماس: {profile.phoneDisplay} — فعال در تلگرام، ایتا، بله و واتساپ
+        </p>
       </form>
     </main>
   );

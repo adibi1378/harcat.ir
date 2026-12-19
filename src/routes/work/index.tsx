@@ -22,8 +22,9 @@ function WorkPage() {
     <main className="mx-auto max-w-6xl px-5 py-14">
       <p className="text-sm text-muted">نمونه‌کار</p>
       <h1 className="mt-3 text-4xl font-semibold md:text-6xl">کار، بدون پوشهٔ اضافه.</h1>
-      <p className="mt-5 max-w-2xl text-muted leading-8">
-        هر ردیف یک کار است: رشته، شکل، سال. اگر چیزی این‌جا مشتری واقعی معرفی شده، برای نشان دادن ساختار است.
+      <p className="mt-5 max-w-2xl leading-8 text-muted">
+        هر ردیف یک کار واقعی از پورتفولیوی استودیو حرکت است؛ از هویت بصری و پوستر تا کمپین،
+        تصویرسازی با هوش مصنوعی، تیزر و بازی.
       </p>
       <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="فیلتر رشته">
         {filters.map((key) => {

@@ -1,5 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { ArrowUpRight } from "lucide-react";
 import { disciplineLabel, getProject } from "@/lib/content";
+import { siteUrl } from "@/lib/site-url";
 
 export const Route = createFileRoute("/work/$slug")({
   loader: ({ params }) => {
@@ -23,6 +25,12 @@ export const Route = createFileRoute("/work/$slug")({
 
 function CasePage() {
   const project = Route.useLoaderData();
+  const linkHref = project.link
+    ? project.link.href.startsWith("http")
+      ? project.link.href
+      : siteUrl(project.link.href)
+    : undefined;
+
   return (
     <main className="mx-auto max-w-6xl px-5 py-14">
       <Link to="/work" className="inline-flex min-h-11 items-center text-sm text-muted">
@@ -30,46 +38,49 @@ function CasePage() {
       </Link>
       <p className="mt-6 text-sm text-muted">
         {disciplineLabel[project.discipline]}
-        <span className="px-2">/</span>
-        {project.kindLabel}
+        {project.kindLabel !== disciplineLabel[project.discipline] ? (
+          <>
+            <span className="px-2">/</span>
+            {project.kindLabel}
+          </>
+        ) : null}
       </p>
       <h1 className="mt-3 max-w-3xl text-4xl font-semibold md:text-6xl">{project.title}</h1>
-      <p className="mt-6 max-w-2xl text-lg leading-8">{project.summary}</p>
-      <dl className="mt-10 grid gap-4 border-y border-line py-6 sm:grid-cols-4">
+      <p className="mt-6 max-w-2xl text-lg leading-8">{project.description}</p>
+
+      <dl className="mt-10 grid gap-4 border-y border-line py-6 sm:grid-cols-3">
         <Meta label="مشتری" value={project.client} />
         <Meta label="سال" value={project.year} />
-        <Meta label="نقش" value={project.role} />
         <Meta label="شکل" value={project.kindLabel} />
       </dl>
-      <div className="mt-10 grid gap-8 md:grid-cols-2">
-        <section>
-          <h2 className="text-sm text-muted">مسأله</h2>
-          <p className="mt-3 leading-8">{project.problem}</p>
-        </section>
-        <section>
-          <h2 className="text-sm text-muted">آنچه ساختیم</h2>
-          <p className="mt-3 leading-8">{project.made}</p>
-        </section>
+
+      <figure className="mt-10 overflow-hidden rounded-3xl border border-line bg-cream">
+        <img
+          src={project.image}
+          alt={project.alt}
+          className="mx-auto max-h-[70vh] w-full max-w-4xl object-contain"
+        />
+      </figure>
+
+      <div className="mt-6 flex flex-wrap gap-2">
+        {project.tags.map((tag) => (
+          <span key={tag} className="rounded-full border border-line px-3 py-1 text-xs text-muted">
+            {tag}
+          </span>
+        ))}
       </div>
-      {project.demo?.to === "/atlas/$slug" ? (
-        <Link
-          to="/atlas/$slug"
-          params={{ slug: project.demo.slug }}
-          className="mt-10 inline-flex min-h-11 items-center rounded-full bg-accent px-5 text-sm text-on-accent"
+
+      {project.link ? (
+        <a
+          href={linkHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-10 inline-flex min-h-12 items-center gap-2 rounded-full bg-accent px-5 text-sm text-on-accent"
         >
-          {project.demo.label}
-        </Link>
+          {project.link.label}
+          <ArrowUpRight className="size-4" aria-hidden="true" />
+        </a>
       ) : null}
-      {project.demo?.to === "/ai" ? (
-        <Link
-          to="/ai"
-          hash={project.demo.hash}
-          className="mt-10 inline-flex min-h-11 items-center rounded-full bg-accent px-5 text-sm text-on-accent"
-        >
-          {project.demo.label}
-        </Link>
-      ) : null}
-      <p className="mt-10 text-sm text-muted">نمونهٔ نمایشی. عدد و نقل‌قول مشتری واقعی این‌جا نداریم، چون نداریم.</p>
     </main>
   );
 }
