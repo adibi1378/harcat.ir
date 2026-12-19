@@ -4,7 +4,7 @@ import { extname, resolve, join } from "node:path";
 import { chromium } from "playwright";
 
 const root = resolve("dist-pages");
-const prefix = (process.env.PAGES_BASE || "/harcat.ir/").replace(/\/$/, "");
+const prefix = (process.env.PAGES_BASE || "/").replace(/\/$/, "");
 const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css",
   ".jpg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".mp4": "video/mp4",
   ".svg": "image/svg+xml", ".ttf": "font/ttf", ".woff2": "font/woff2" };

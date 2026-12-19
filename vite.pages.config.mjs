@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
 
 const project = fileURLToPath(new URL(".", import.meta.url));
-const base = process.env.PAGES_BASE || "/harcat.ir/";
+const base = process.env.PAGES_BASE || "/";
 const publicRoot = resolve(project, "pages/root.tsx");
 
 export default defineConfig({
